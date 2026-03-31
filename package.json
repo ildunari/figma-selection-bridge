@@ -1,0 +1,56 @@
+{
+  "name": "figma-selection-bridge",
+  "version": "1.1.0",
+  "type": "module",
+  "description": "Bridge Figma editor selection state to AI coding agents via WebSocket + MCP",
+  "main": "dist/server.js",
+  "bin": {
+    "figma-selection-bridge": "dist/server.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "prepublishOnly": "npm run build",
+    "start": "node dist/server.js"
+  },
+  "keywords": [
+    "figma",
+    "mcp",
+    "model-context-protocol",
+    "claude",
+    "claude-code",
+    "codex",
+    "ai-coding",
+    "design-to-code"
+  ],
+  "author": "ildunari",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ildunari/figma-selection-bridge.git"
+  },
+  "homepage": "https://github.com/ildunari/figma-selection-bridge#readme",
+  "bugs": {
+    "url": "https://github.com/ildunari/figma-selection-bridge/issues"
+  },
+  "files": [
+    "dist/**/*.js",
+    "dist/**/*.d.ts",
+    "dist/**/*.js.map",
+    "plugin/",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ws": "^8.20.0",
+    "@modelcontextprotocol/sdk": "^1.29.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0",
+    "@figma/plugin-typings": "^1.104.0",
+    "@types/ws": "^8.5.0",
+    "@types/node": "^22.0.0"
+  }
+}

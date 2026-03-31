@@ -1,0 +1,12 @@
+{
+  "name": "Selection Bridge",
+  "id": "48291650372849163057",
+  "api": "1.0.0",
+  "main": "code.js",
+  "ui": "ui.html",
+  "editorType": ["figma"],
+  "networkAccess": {
+    "allowedDomains": ["none"],
+    "reasoning": "Plugin communicates via local WebSocket through the UI iframe"
+  }
+}

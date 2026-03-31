@@ -1,0 +1,51 @@
+<html>
+<body>
+<script>
+  const PORT = 9800;
+  let ws = null;
+  let reconnectDelay = 1000;
+  const MAX_DELAY = 30000;
+
+  function connect() {
+    try {
+      ws = new WebSocket(`ws://localhost:${PORT}`);
+
+      ws.onopen = () => {
+        reconnectDelay = 1000;
+        parent.postMessage({ pluginMessage: { type: 'ws-status', connected: true } }, '*');
+      };
+
+      ws.onclose = () => {
+        parent.postMessage({ pluginMessage: { type: 'ws-status', connected: false } }, '*');
+        scheduleReconnect();
+      };
+
+      ws.onerror = () => {
+        // onclose will fire after this
+      };
+    } catch (e) {
+      scheduleReconnect();
+    }
+  }
+
+  function scheduleReconnect() {
+    setTimeout(() => {
+      reconnectDelay = Math.min(reconnectDelay * 2, MAX_DELAY);
+      connect();
+    }, reconnectDelay);
+  }
+
+  // Receive messages from plugin code and forward over WebSocket
+  window.onmessage = (event) => {
+    const msg = event.data.pluginMessage;
+    if (!msg) return;
+
+    if (msg.type === 'selection-data' && ws && ws.readyState === WebSocket.OPEN) {
+      ws.send(JSON.stringify(msg.payload));
+    }
+  };
+
+  connect();
+</script>
+</body>
+</html>
